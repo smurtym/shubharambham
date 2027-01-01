@@ -22,7 +22,7 @@ fn main() {
 
     //test_cal_print();
     // calculate_panchang_data for all days in year 2026 for city Hyderabad
-    let year = 2026;
+    let year = 2027;
     
     // Hyderabad
     // let lat = 17.385044;
@@ -31,16 +31,16 @@ fn main() {
     // let tz: chrono_tz::Tz = "Asia/Kolkata".parse().unwrap();
 
     // Penang, Malaysia
-    // let lat = 5.41;
-    // let lon = 100.32;
-    // let city_name = "పెనాంగ్, మలేషియా";
-    // let tz: chrono_tz::Tz = "Asia/Kuala_Lumpur".parse().unwrap();
+    let lat = 5.41;
+    let lon = 100.32;
+    let city_name = "పెనాంగ్, మలేషియా";
+    let tz: chrono_tz::Tz = "Asia/Kuala_Lumpur".parse().unwrap();
 
     // Eluru, Andhra Pradesh
-    let lat = 16.7100;
-    let lon = 81.1100;
-    let city_name = "ఏలూరు";
-    let tz: chrono_tz::Tz = "Asia/Kolkata".parse().unwrap();
+    // let lat = 16.7100;
+    // let lon = 81.1100;
+    // let city_name = "ఏలూరు";
+    // let tz: chrono_tz::Tz = "Asia/Kolkata".parse().unwrap();
 
     // loop through all days of the year and get panchang data for each day
     // Store in a key value pair where key is date in YYYYMMDD format and value is PanchangData struct
