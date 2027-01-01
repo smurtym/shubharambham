@@ -217,7 +217,10 @@ fn helsinki_moonrise_after_midnight_belongs_to_previous_panchang_day() {
     );
     let next_day = NaiveDate::from_ymd_opt(2027, 6, 23).unwrap();
     let sunrise = sunrise_on(next_day, &location, timezone).unwrap();
-    assert_eq!(format_event(sunrise, timezone), "2027-06-23 04:06 (+03:00)");
+    assert_eq!(
+        format_event(sunrise, timezone),
+        "2027-06-23 04:06 (Europe/Helsinki)"
+    );
     assert!(occurrence.description.contains("Angaraki"));
 }
 

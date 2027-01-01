@@ -25,9 +25,12 @@ pub(super) fn sunrise_on(date: NaiveDate, location: &Location, timezone: Tz) -> 
     .then_some(sunrise)
 }
 
-/// Formats a Julian instant in local time, rounded to the nearest minute, with its UTC offset.
+/// Formats a Julian instant in local time, rounded to the nearest minute, with its time zone name.
 pub(super) fn format_event(instant: f64, timezone: Tz) -> String {
-    (jd_to_datetime(instant, timezone) + TimeDelta::seconds(30))
-        .format("%Y-%m-%d %H:%M (%:z)")
-        .to_string()
+    let local_time = jd_to_datetime(instant, timezone) + TimeDelta::seconds(30);
+    format!(
+        "{} ({})",
+        local_time.format("%Y-%m-%d %H:%M"),
+        timezone.name()
+    )
 }
