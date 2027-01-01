@@ -13,10 +13,9 @@ impl VedicDay {
                     .unwrap();
 
         let samvatsara = masa_result/1000;
-        let masa = masa_result % 100;
-        let masa_type = (masa_result % 1000) / 100;
+        let masa = decode_masa(masa_result);
 
-        let purva_ritu = match masa {
+        let purva_ritu = match masa.id {
             1 | 2 => 1, // Vasanta
             3 | 4 => 2, // Grishma
             5 | 6 => 3, // Varsha
@@ -26,18 +25,25 @@ impl VedicDay {
             _ => 0, // Invalid masa
         };
 
-        (
-            samvatsara,
-            purva_ritu,
-            Masa {
-                is_adhika: masa_type & 1 == 1,
-                is_nija: masa_type & 2 == 2,
-                is_kshaya: masa_type & 4 == 4,
-                id: masa,
-            },
-        )
+        (samvatsara, purva_ritu, masa)
     }
 
+}
+
+pub(crate) fn masa_at(instant: f64) -> Option<Masa> {
+    let index = MASA.partition_point(|&(start, _)| start <= instant);
+    let month = decode_masa(MASA.get(index.checked_sub(1)?)?.1);
+    (1..=12).contains(&month.id).then_some(month)
+}
+
+fn decode_masa(code: i32) -> Masa {
+    let masa_type = (code % 1000) / 100;
+    Masa {
+        is_adhika: masa_type & 1 == 1,
+        is_nija: masa_type & 2 == 2,
+        is_kshaya: masa_type & 4 == 4,
+        id: code % 100,
+    }
 }
 
 static MASA: [(f64, i32); 1878] = [

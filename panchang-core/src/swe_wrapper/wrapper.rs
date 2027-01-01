@@ -39,7 +39,8 @@ unsafe extern "C" {
 
 #[auto_bench_fct]
 pub fn set_ephe_path() {
-    let path = std::ffi::CString::new("data").unwrap();
+    // WASM preloads the ephemeris into /data. Tests run from panchang-core and use ../data.
+    let path = std::ffi::CString::new("data;../data").unwrap();
     //print!("Setting ephemeris path to: {:?}", path);
     unsafe {
         swe_set_ephe_path(path.as_ptr());

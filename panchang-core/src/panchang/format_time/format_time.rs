@@ -32,7 +32,7 @@ pub fn format_time(date: DateTime<Tz>, jd: f64) ->String {
 
 // Utility function to convert to DateTime<Tz> from Julian Day
 pub fn jd_to_datetime(jd: f64, tz: Tz) -> DateTime<Tz> {
-    let timestamp = ((jd - 2440587.5) * 86400.0).round() as i64;
+    let timestamp = ((jd - 2440587.5) * 86400.0).floor() as i64;
     DateTime::from_timestamp(timestamp, 0).unwrap().with_timezone(&tz)
 }
 
